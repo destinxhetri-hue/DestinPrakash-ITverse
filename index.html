@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DestinPrakash ITverse | Study Notes & IT Resources</title>
+  <meta name="description" content="DestinPrakash ITverse by Prakash Budha - Free and premium IT study notes, exam guides, and programming resources." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">DestinPrakash <span>ITverse</span></a>
+      <nav>
+        <a href="#notes">Notes</a>
+        <a href="#how-it-works">How to Buy</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Welcome to <span>DestinPrakash ITverse</span></h1>
+      <p>Clear, exam-focused IT & Computer Science study notes crafted to help you score higher and learn faster.</p>
+      <a href="#notes" class="btn-primary">Browse Study Notes</a>
+    </div>
+  </section>
+
+  <!-- Notes Catalog Section -->
+  <section id="notes" class="container section">
+    <div class="section-header">
+      <h2>Available Study Notes</h2>
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search subject or topic..." />
+        <select id="filterSelect">
+          <option value="all">All Notes</option>
+          <option value="free">Free Samples</option>
+          <option value="paid">Premium Notes</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Note cards are automatically generated here by notes.js -->
+    <div id="notesGrid" class="notes-grid"></div>
+  </section>
+
+  <!-- How to Buy Section -->
+  <section id="how-it-works" class="bg-light section">
+    <div class="container">
+      <h2>How to Get Premium Notes</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3>Preview Sample</h3>
+          <p>Check the free preview link on any note card to verify the quality and syllabus coverage.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3>Scan & Pay via QR</h3>
+          <p>Click <strong>Buy Note</strong> and pay the listed amount using eSewa, Khalti, or Fonepay.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3>Receive Google Drive PDF</h3>
+          <p>Send your payment screenshot via WhatsApp or Email and receive instant access to the full PDF.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Policy Section -->
+  <section id="about" class="container section">
+    <h2>About DestinPrakash ITverse</h2>
+    <p>
+      <strong>DestinPrakash ITverse</strong> is an educational platform created by <strong>Prakash Budha</strong> to share high-quality handwritten and typed IT notes, programming guides, and exam preparation materials for students in Nepal and beyond.
+    </p>
+  </section>
+
+  <!-- Footer & Contact -->
+  <footer id="contact" class="footer">
+    <div class="container footer-content">
+      <div>
+        <h3>DestinPrakash ITverse</h3>
+        <p>Empowering IT students with concise, practical study resources.</p>
+      </div>
+      <div>
+        <h4>Contact & Support</h4>
+        <p>Email: <a href="mailto:destinxhetri@gmail.com">destinxhetri@gmail.com</a></p>
+        <p>WhatsApp / Phone: +977-9812517976</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 DestinPrakash ITverse (bprakash.com.np). All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Payment Popup Modal -->
+  <div id="paymentModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h3 id="modalTitle">Buy Note</h3>
+      <p class="modal-price" id="modalPrice">NPR 150</p>
+      <p class="modal-desc">Scan the QR below using <strong>eSewa / Khalti / Fonepay</strong> and include the note title in the remarks:</p>
+      
+      <div class="qr-box">
+        <img src="qr.png" alt="Payment QR Code" onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='block';" />
+        <div id="qrFallback" style="display:none; padding: 20px; background: #f1f5f9; border-radius: 8px;">
+          <p><strong>Payment QR Code</strong></p>
+          <small>Upload your eSewa/Fonepay QR image to GitHub named <code>qr.png</code></small>
+        </div>
+      </div>
+
+      <p class="modal-note">After paying, send the screenshot to get your Google Drive PDF link:</p>
+      <div class="modal-actions">
+        <a id="whatsappLink" href="#" target="_blank" class="btn-whatsapp">Send Screenshot on WhatsApp</a>
+        <a id="emailLink" href="#" class="btn-secondary">Send via Email</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="notes.js"></script>
+</body>
+</html>
