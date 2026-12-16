@@ -3,159 +3,256 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DestinPrakash ITverse | Learn • Explore • Innovate</title>
-  <link rel="icon" type="image/jpg" href="logo.jpg" />
+  <title>DestinPrakash ITverse | Academic Resources & IT Exam Prep</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Top Sticky Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand-wrap">
-        <img src="logo.jpg" alt="DestinPrakash ITverse Logo" class="nav-logo" />
-        <span class="brand">Destin<span class="brand-blue">Prakash IT</span>verse</span>
+        <img src="logo.jpg" alt="DestinPrakash ITverse" class="nav-logo" />
+        <span class="brand">Destin<span class="brand-accent">Prakash IT</span>verse</span>
       </a>
       <nav class="nav-links">
-        <a href="#notes">Notes</a>
-        <a href="#quiz">MCQ Quiz</a>
-        <a href="#about">About</a>
+        <a href="#hub">Notes & Syllabi</a>
+        <a href="#tests">MCQ Tests</a>
+        <a href="#tools">Student Tools</a>
+        <a href="#articles">Past Papers</a>
         <a href="#faq">FAQ</a>
-        <a href="#notes" class="nav-cta">Get Notes</a>
+        <button id="techModeBtn" class="tech-btn">⚡ Tech Mode</button>
       </nav>
     </div>
   </header>
 
-  <section class="hero-banner">
-    <div class="banner-glow"></div>
-    <div class="container banner-content">
-      <div class="hero-logo-box">
-        <img src="logo.png" alt="DestinPrakash ITverse" class="hero-logo" />
+  <!-- Split Hero Banner -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <span class="hero-pill">🚀 LEARN • EXPLORE • INNOVATE</span>
+        <h1>Skill Up & Ace Your <span class="text-grad">IT & Loksewa</span> Exams</h1>
+        <p>Empowering Computer Engineering, Loksewa IT (4th–7th Level), Banking IT, and BSc CSIT learners across Nepal with concise PDF notes, official syllabi, and past-paper mock tests.</p>
+        <div class="hero-btns">
+          <a href="#hub" class="btn-primary">Explore Notes & Courses</a>
+          <a href="#tests" class="btn-outline">Start Free MCQ Test</a>
+        </div>
       </div>
-      <div class="banner-pill">🚀 LEARN • EXPLORE • INNOVATE</div>
-      <h1>Ace Your <span class="highlight">IT & Engineering</span> Exams Faster</h1>
-      <p>Structured PDF notes, quick revision capsules, and practice MCQs built for NEC License, Loksewa IT, and CSIT students in Nepal.</p>
-      
-      <div class="banner-actions">
-        <a href="#notes" class="btn-banner-primary">Browse Study Notes ↓</a>
-        <a href="#quiz" class="btn-banner-outline">Practice Free MCQs</a>
-      </div>
-
-      <div class="banner-stats">
-        <div class="stat-box"><strong>NEC & Loksewa</strong><span>Syllabus-Aligned Notes</span></div>
-        <div class="stat-box"><strong>Free Previews</strong><span>Inspect Before Buying</span></div>
-        <div class="stat-box"><strong>Instant Delivery</strong><span>Google Drive PDF Access</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tracks-bar">
-    <div class="container tracks-inner">
-      <span>🎯 Prepared For:</span>
-      <div class="track-tags">
-        <span>NEC Computer Engineering</span>
-        <span>Loksewa IT Officer & Operator</span>
-        <span>BSc CSIT / BCA / BIT</span>
-        <span>TSC Computer Teacher</span>
-      </div>
-    </div>
-  </section>
-
-  <main id="notes" class="container section">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">RESOURCE LIBRARY</span>
-        <h2>📚 Study Notes & Formula Capsules</h2>
-      </div>
-      <div class="controls">
-        <input type="text" id="searchInput" placeholder="Search OS, DBMS, Networking..." />
-        <div class="filter-pills">
-          <button class="pill active" data-filter="all">All</button>
-          <button class="pill" data-filter="free">Free Samples</button>
-          <button class="pill" data-filter="premium">Premium PDFs</button>
+      <div class="hero-right">
+        <div class="logo-showcase">
+          <img src="logo.jpg" alt="DestinPrakash ITverse Emblem" class="hero-logo" />
+          <div class="showcase-meta">
+            <strong>DestinPrakash ITverse</strong>
+            <span>By Prakash Budha • Exam Prep & Digital Library</span>
+          </div>
         </div>
       </div>
     </div>
-    <div id="notesGrid" class="notes-grid"></div>
+  </section>
+
+  <!-- Target Institutions Strip -->
+  <section class="inst-strip">
+    <div class="container">
+      <p class="inst-label">EXAM & SYLLABUS COVERAGE ACROSS NEPAL</p>
+      <div class="inst-grid">
+        <div class="inst-card"><strong>NEC</strong><span>Nepal Engineering Council</span></div>
+        <div class="inst-card"><strong>PSC</strong><span>लोक सेवा आयोग (Loksewa)</span></div>
+        <div class="inst-card"><strong>NRB / RBB</strong><span>Banking IT Preparation</span></div>
+        <div class="inst-card"><strong>TU / PU</strong><span>BSc CSIT / BCA / BIT</span></div>
+        <div class="inst-card"><strong>TSC</strong><span>Computer Teacher Exam</span></div>
+        <div class="inst-card"><strong>NEA / NTC</strong><span>Public Enterprise IT</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main 4-in-1 Academic Hub (Notes, Courses, Syllabi, Downloads) -->
+  <main id="hub" class="container section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">ACADEMIC RESOURCE LIBRARY</span>
+        <h2>Enhance Your Skills & Exam Readiness</h2>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Search NEC, Computer Operator, Syllabus..." />
+      </div>
+    </div>
+
+    <div class="hub-tabs">
+      <button class="tab-btn active" data-tab="all">All Resources</button>
+      <button class="tab-btn" data-tab="notes">📚 Study Notes</button>
+      <button class="tab-btn" data-tab="syllabus">📋 Official Syllabi</button>
+      <button class="tab-btn" data-tab="courses">🎓 Prep Courses</button>
+    </div>
+
+    <div id="resourceGrid" class="cards-grid"></div>
   </main>
 
-  <section id="quiz" class="container section">
-    <div class="quiz-box">
-      <div class="quiz-top">
-        <span class="badge-blue">INTERACTIVE PRACTICE</span>
-        <span id="quizScore" class="score-pill">Score: 0 / 0</span>
+  <!-- Why Learn With Us (Academic Excellence) -->
+  <section class="section alt-bg">
+    <div class="container">
+      <div class="center-head">
+        <span class="eyebrow">ACADEMIC EXCELLENCE</span>
+        <h2>Transform Your Learning Experience</h2>
       </div>
-      <h2>NEC License & Loksewa IT Quick MCQ Test</h2>
-      <p id="quizQuestion" class="quiz-q">Loading question...</p>
-      <div id="quizOptions" class="quiz-options"></div>
-      <p id="quizFeedback" class="quiz-feedback"></p>
-      <button id="nextQuizBtn" class="btn-outline">Next Question →</button>
-    </div>
-  </section>
-
-  <section id="guide" class="container section">
-    <div class="center-head">
-      <span class="eyebrow">SIMPLE CHECKOUT</span>
-      <h2>⚡ How to Get Full PDF Notes in 3 Steps</h2>
-    </div>
-    <div class="steps-grid">
-      <div class="step-card"><span>1</span><h3>Preview Free Sample</h3><p>Click <strong>Free Sample</strong> on any card to check layout and topic coverage.</p></div>
-      <div class="step-card"><span>2</span><h3>Scan & Pay via QR</h3><p>Click <strong>Buy Note</strong> and pay via eSewa, Khalti, or Fonepay.</p></div>
-      <div class="step-card"><span>3</span><h3>Receive Drive PDF</h3><p>Send your receipt on WhatsApp or Email for instant Google Drive access.</p></div>
-    </div>
-  </section>
-
-  <section id="about" class="container section">
-    <div class="about-card">
-      <span class="eyebrow">ABOUT THE PLATFORM</span>
-      <h2>Built by Prakash Budha for IT Students</h2>
-      <p><strong>DestinPrakash ITverse</strong> turns bulky textbooks into clear diagrams, solved numericals, and exam-ready summaries so you can revise faster.</p>
-      <div class="about-badges">
-        <span>✔ Print-Ready PDFs</span>
-        <span>✔ Lifetime Drive Access</span>
-        <span>✔ Direct WhatsApp Support</span>
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">📑</div>
+          <h3>Syllabus-Aligned Capsules</h3>
+          <p>Every PDF distills bulky textbooks into concise, high-yield formulas and tables mapped directly to NEC & PSC syllabi.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">⚡</div>
+          <h3>Instant Google Drive Access</h3>
+          <p>Preview free samples first, then unlock full print-ready PDFs within minutes via eSewa, Khalti, or Fonepay.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🧠</div>
+          <h3>Past-Paper MCQ Practice</h3>
+          <p>Test your speed and accuracy with curated objective questions from recent Loksewa and Engineering license exams.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">💬</div>
+          <h3>Direct Mentor Support</h3>
+          <p>Get direct guidance and syllabus updates on WhatsApp (+977-9812517976) from Prakash Budha.</p>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- Interactive MCQ Test Center -->
+  <section id="tests" class="container section">
+    <div class="quiz-panel">
+      <div class="quiz-header">
+        <div>
+          <span class="eyebrow">PRACTICE TESTS</span>
+          <h2>NEC License & Loksewa IT MCQ Simulator</h2>
+        </div>
+        <span id="scoreBadge" class="score-badge">Score: 0 / 0</span>
+      </div>
+      <p id="quizQ" class="quiz-question">Loading question...</p>
+      <div id="quizOpts" class="quiz-options"></div>
+      <p id="quizMsg" class="quiz-msg"></p>
+      <button id="nextQBtn" class="btn-outline">Next Question →</button>
+    </div>
+  </section>
+
+  <!-- Latest Past Papers & Exam Analysis (Blog Style) -->
+  <section id="articles" class="container section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">EXAM ARCHIVE & ANALYSIS</span>
+        <h2>Latest Past Question Papers & Notes</h2>
+      </div>
+    </div>
+    <div class="cards-grid">
+      <article class="post-card">
+        <span class="post-tag">Loksewa • 4th Level</span>
+        <h3>Sahayak Computer Operator Past Question Paper & Analysis (2082/83)</h3>
+        <p>Complete breakdown of Section A & B covering Computer Fundamentals, MS Office, Networking, DBMS, and Cybersecurity.</p>
+        <a href="#hub" class="post-link">Access Study Guide →</a>
+      </article>
+      <article class="post-card">
+        <span class="post-tag">NEC License • Computer Eng.</span>
+        <h3>NEC Computer Engineering License High-Yield Chapter Weightage</h3>
+        <p>Topic-by-topic blueprint covering Operating Systems, Digital Logic, Computer Architecture, and Software Engineering.</p>
+        <a href="#hub" class="post-link">View Formula Capsule →</a>
+      </article>
+      <article class="post-card">
+        <span class="post-tag">Banking IT • NRB / RBB</span>
+        <h3>Banking IT Assistant & Computer Officer Written Exam Strategy</h3>
+        <p>Key SQL queries, banking software security concepts, and structured answer-writing tips for subjective papers.</p>
+        <a href="#hub" class="post-link">Explore Notes →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Student Utility Tools (DIT Solution Style) -->
+  <section id="tools" class="section alt-bg">
+    <div class="container">
+      <div class="center-head">
+        <span class="eyebrow">FREE STUDENT UTILITIES</span>
+        <h2>Quick Exam & Study Tools</h2>
+      </div>
+      <div class="tools-grid">
+        <div class="tool-box">
+          <h4>⏱️ Loksewa Typing Speed Check</h4>
+          <p class="tool-prompt" id="typingPrompt">The Public Service Commission conducts computer skill tests for IT posts.</p>
+          <input type="text" id="typingInput" placeholder="Start typing the sentence above..." />
+          <p id="typingResult" class="tool-out">Speed: 0 WPM</p>
+        </div>
+        <div class="tool-box">
+          <h4>🧮 Marks & Percentage Calculator</h4>
+          <div class="calc-row">
+            <input type="number" id="obtMarks" placeholder="Obtained Marks" />
+            <input type="number" id="totMarks" placeholder="Total Marks (e.g. 100)" />
+          </div>
+          <button id="calcPctBtn" class="btn-primary full-w">Calculate Percentage</button>
+          <p id="pctResult" class="tool-out">Result: --%</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
   <section id="faq" class="container section">
     <div class="center-head">
-      <span class="eyebrow">HAVE QUESTIONS?</span>
-      <h2>❓ Frequently Asked Questions</h2>
+      <span class="eyebrow">SUPPORT</span>
+      <h2>Frequently Asked Questions</h2>
     </div>
-    <div class="faq-list">
-      <details class="faq-item" open>
-        <summary>How quickly will I receive my PDF after payment?</summary>
-        <p>Usually within 5–15 minutes after sending your payment screenshot on WhatsApp or Email.</p>
+    <div class="faq-wrap">
+      <details class="faq-box" open>
+        <summary>How do I receive full PDF notes after payment?</summary>
+        <p>Click <strong>Buy / Enroll</strong> on any resource, scan the eSewa/Khalti/Fonepay QR code, and send your screenshot on WhatsApp or Email. You will receive Google Drive PDF access within 5–15 minutes.</p>
       </details>
-      <details class="faq-item">
-        <summary>Can I download and print the PDFs?</summary>
-        <p>Yes! Once shared to your Gmail on Google Drive, you can read offline or print any pages.</p>
+      <details class="faq-box">
+        <summary>Are the official NEC and Loksewa syllabi free to download?</summary>
+        <p>Yes! Switch to the <strong>Official Syllabi</strong> tab above to download syllabus PDFs and sample capsules at zero cost.</p>
+      </details>
+      <details class="faq-box">
+        <summary>Can I print the PDFs for offline revision?</summary>
+        <p>Yes, once shared to your Gmail on Google Drive, you can download and print all pages for personal study.</p>
       </details>
     </div>
   </section>
 
-  <footer id="contact" class="footer">
-    <div class="container footer-inner">
+  <!-- Multi-Column Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
       <div>
-        <div class="brand footer-brand">Destin<span class="brand-blue">Prakash IT</span>verse</div>
-        <p>Learn • Explore • Innovate</p>
-        <p class="copyright">© 2026 DestinPrakash ITverse (bprakash.com.np)</p>
+        <div class="brand-wrap footer-logo">
+          <img src="logo.jpg" alt="Logo" class="nav-logo" />
+          <span class="brand">Destin<span class="brand-accent">Prakash IT</span>verse</span>
+        </div>
+        <p class="footer-desc">Learn • Explore • Innovate — Concise IT notes, Loksewa preparation materials, and NEC license capsules by Prakash Budha.</p>
       </div>
-      <div class="footer-links">
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hub">Study Notes</a></li>
+          <li><a href="#hub">Official Syllabi</a></li>
+          <li><a href="#tests">MCQ Practice Tests</a></li>
+          <li><a href="#tools">Typing & Marks Tools</a></li>
+        </ul>
+      </div>
+      <div>
         <h4>Contact & Support</h4>
         <p>Email: <a href="mailto:destinprakashitverse@gmail.com">destinprakashitverse@gmail.com</a></p>
         <p>WhatsApp: <a href="https://wa.me" target="_blank">+977-9812517976</a></p>
+        <p>Location: Lalitpur / Kathmandu, Nepal</p>
       </div>
     </div>
+    <div class="footer-bottom">© 2026 DestinPrakash ITverse (bprakash.com.np). All rights reserved.</div>
   </footer>
 
+  <!-- QR Payment Modal -->
   <div id="payModal" class="modal hidden">
     <div class="modal-card">
       <button id="closeModal" class="close-btn">&times;</button>
-      <h3 id="modalTitle">Buy Note</h3>
+      <h3 id="modalTitle">Unlock Resource</h3>
       <p id="modalPrice" class="modal-price">NPR 150</p>
-      <p class="modal-hint">Scan via <strong>eSewa / Khalti / Fonepay</strong> with the note title in remarks:</p>
+      <p class="modal-hint">Scan via <strong>eSewa / Khalti / Fonepay</strong> with the title in remarks:</p>
       <img src="qr.png" alt="Payment QR" class="qr-img" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='block';" />
-      <div id="qrFallback" class="qr-fallback">Upload <b>qr.png</b> to GitHub to show your QR here.</div>
+      <div id="qrFallback" class="qr-fallback">Upload <b>qr.png</b> to your GitHub repo to show your QR here.</div>
       <div class="modal-actions">
         <a id="waLink" href="#" target="_blank" class="btn-primary">Send Screenshot on WhatsApp</a>
         <a id="mailLink" href="#" class="btn-outline">Send via Email</a>
