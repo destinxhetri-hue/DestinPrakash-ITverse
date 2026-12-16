@@ -60,3 +60,9 @@ body { background: var(--bg); color: var(--text); line-height: 1.6; transition: 
 .qr-img { width: 200px; height: 200px; object-fit: contain; margin: 14px auto; border: 1px solid var(--border); border-radius: 10px; }
 .qr-fallback { display: none; padding: 20px; border: 1px dashed var(--border); border-radius: 10px; margin: 14px 0; color: var(--muted); }
 .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+/* Logo Styling */
+.brand-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo { height: 40px; width: auto; background: #ffffff; padding: 3px 6px; border-radius: 8px; }
+.hero-logo-box { display: inline-block; background: #ffffff; padding: 12px 22px; border-radius: 18px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); margin-bottom: 20px; border: 2px solid #38bdf8; }
+.hero-logo { max-width: 240px; width: 100%; height: auto; display: block; }
+
