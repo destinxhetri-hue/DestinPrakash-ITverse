@@ -3,253 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Utility Tools | DestinPrakash ITverse</title>
+  <title>Student Tools | DestinPrakash ITverse</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    .calc-screen { width: 100%; padding: 12px; font-size: 1.25rem; text-align: right; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-bottom: 10px; font-family: monospace; }
-    .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .calc-keys button { padding: 10px 4px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; cursor: pointer; font-size: 0.9rem; }
-    .calc-keys button:hover { border-color: var(--accent); background: #eff6ff; }
-    .calc-keys .op { background: #dbeafe; color: #1d4ed8; }
-    .calc-keys .eq { background: #2563eb; color: #fff; grid-column: span 2; }
-    .tool-select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-bottom: 10px; }
-    .num-grid { display: grid; gap: 8px; }
-    .num-row { display: flex; align-items: center; gap: 8px; }
-    .num-row label { width: 70px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
-    .num-row input { margin-bottom: 0 !important; font-family: monospace; }
-  </style>
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand-wrap">
-        <img src="logo.jpg" alt="DestinPrakash ITverse" class="nav-logo" />
-        <span class="brand">Destin<span class="brand-accent">Prakash IT</span>verse</span>
-      </a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="notes.html">Study Notes</a>
-        <a href="syllabus.html">Syllabi</a>
-        <a href="mcq.html">MCQ Tests</a>
-        <a href="past-papers.html">Past Papers</a>
-        <a href="tools.html">Tools</a>
-      </nav>
-    </div>
-  </header>
+  <div id="sharedNav"></div>
 
-  <main class="container section">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">ALL-IN-ONE STUDENT UTILITIES</span>
-        <h1>Engineering & Loksewa Exam Tools</h1>
-      </div>
-    </div>
-
-    <div class="tools-grid">
-      <!-- 1. Scientific Calculator -->
-      <div class="tool-box">
-        <span class="card-badge">Tool 01</span>
-        <h4>🧮 Scientific Calculator</h4>
-        <input type="text" id="sciDisplay" class="calc-screen" placeholder="0" readonly />
-        <div class="calc-keys">
-          <button onclick="sciFn('sin')">sin</button>
-          <button onclick="sciFn('cos')">cos</button>
-          <button onclick="sciFn('tan')">tan</button>
-          <button class="op" onclick="sciClear()">C</button>
-          <button onclick="sciFn('log')">log</button>
-          <button onclick="sciFn('ln')">ln</button>
-          <button onclick="sciFn('sqrt')">√</button>
-          <button class="op" onclick="sciAppend('/')">÷</button>
-          <button onclick="sciAppend('7')">7</button>
-          <button onclick="sciAppend('8')">8</button>
-          <button onclick="sciAppend('9')">9</button>
-          <button class="op" onclick="sciAppend('*')">×</button>
-          <button onclick="sciAppend('4')">4</button>
-          <button onclick="sciAppend('5')">5</button>
-          <button onclick="sciAppend('6')">6</button>
-          <button class="op" onclick="sciAppend('-')">−</button>
-          <button onclick="sciAppend('1')">1</button>
-          <button onclick="sciAppend('2')">2</button>
-          <button onclick="sciAppend('3')">3</button>
-          <button class="op" onclick="sciAppend('+')">+</button>
-          <button onclick="sciAppend('0')">0</button>
-          <button onclick="sciAppend('.')">.</button>
-          <button class="eq" onclick="sciEval()">=</button>
-        </div>
-      </div>
-
-      <!-- 2. Online MCQ Practice -->
-      <div class="tool-box" style="display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-          <span class="card-badge">Tool 02</span>
-          <h4>🧠 Online MCQ Practice Simulator</h4>
-          <p style="color:var(--muted); font-size:0.94rem; margin-bottom:16px;">Practice NEC License, Loksewa Computer Operator, Networking, DBMS, and Programming MCQs with instant answer explanations and live score tracking.</p>
-          <div class="inst-card" style="text-align:left; margin-bottom:16px;">
-            <strong>Covered Topics:</strong>
-            <span>OS • DBMS • Networks • C/C++ • MS Office</span>
-          </div>
-        </div>
-        <a href="mcq.html" class="btn-primary">Launch MCQ Simulator →</a>
-      </div>
-
-      <!-- 3. GPA & Percentage Calculator -->
-      <div class="tool-box">
-        <span class="card-badge">Tool 03</span>
-        <h4>🎓 GPA & Percentage Calculator</h4>
-        <div class="calc-row">
-          <input type="number" id="obtMarks" placeholder="Obtained Marks" />
-          <input type="number" id="totMarks" placeholder="Total Marks (e.g. 500)" />
-        </div>
-        <button onclick="calcAcademic()" class="btn-primary full-w">Calculate GPA & Grade</button>
-        <p id="gpaResult" class="tool-out">Percentage: --% | GPA: -- | Grade: --</p>
-      </div>
-
-      <!-- 4. Typing Speed Test -->
-      <div class="tool-box">
-        <span class="card-badge">Tool 04</span>
-        <h4>⏱️ Loksewa Typing Speed & Accuracy</h4>
-        <p class="tool-prompt" id="typeSample">The Public Service Commission conducts computer skill tests for IT posts.</p>
-        <input type="text" id="typeBox" placeholder="Start typing the sentence above..." oninput="runTypingTest()" />
-        <p id="typeStats" class="tool-out">Speed: 0 WPM | Accuracy: 100% | Errors: 0</p>
-        <button onclick="resetTyping()" class="btn-outline" style="margin-top:8px; width:100%;">Reset Test</button>
-      </div>
-
-      <!-- 5. Unit & Data Storage Converter -->
-      <div class="tool-box">
-        <span class="card-badge">Tool 05</span>
-        <h4>⚖️ Unit & Data Storage Converter</h4>
-        <select id="unitCat" class="tool-select" onchange="convertUnits()">
-          <option value="data">Digital Storage (Bytes, KB, MB, GB, TB)</option>
-          <option value="temp">Temperature (Celsius ↔ Fahrenheit ↔ Kelvin)</option>
-          <option value="len">Length (Meters, Kilometers, Feet, Inches)</option>
-        </select>
-        <input type="number" id="unitVal" placeholder="Enter value (e.g. 1024)" oninput="convertUnits()" />
-        <div id="unitOut" class="tool-prompt" style="font-size:0.88rem;">Enter a number above to convert units instantly.</div>
-      </div>
-
-      <!-- 6. Number System Converter -->
-      <div class="tool-box">
-        <span class="card-badge">Tool 06</span>
-        <h4>🔢 Number System Converter</h4>
-        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">Type in any box to convert across all bases instantly:</p>
-        <div class="num-grid">
-          <div class="num-row"><label>Decimal</label><input type="text" id="numDec" placeholder="e.g. 255" oninput="fromBase(10, this.value)" /></div>
-          <div class="num-row"><label>Binary</label><input type="text" id="numBin" placeholder="e.g. 11111111" oninput="fromBase(2, this.value)" /></div>
-          <div class="num-row"><label>Octal</label><input type="text" id="numOct" placeholder="e.g. 377" oninput="fromBase(8, this.value)" /></div>
-          <div class="num-row"><label>Hex</label><input type="text" id="numHex" placeholder="e.g. FF" oninput="fromBase(16, this.value)" /></div>
-        </div>
-      </div>
-    </div>
-  </main>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="docsSidebar"></aside>
+    <main class="docs-content" id="docsContent"></main>
+  </div>
 
   <footer class="footer">
     <div class="footer-bottom">
-      © 2026 DestinPrakash ITverse (bprakash.com.np) • 
-      <a href="index.html">Home</a> • 
-      <a href="privacy.html">Privacy Policy</a> • 
-      <a href="terms.html">Terms</a> • 
-      <a href="contact.html">Contact</a>
+      © 2026 DestinPrakash ITverse (bprakash.com.np) • <a href="index.html">Home</a> • <a href="privacy.html">Privacy</a> • <a href="contact.html">Contact</a>
     </div>
   </footer>
 
+  <script src="docs-layout.js"></script>
   <script>
-    // 1. Scientific Calculator
-    let sciExpr = "";
-    const disp = document.getElementById("sciDisplay");
-    function sciAppend(v) { sciExpr += v; disp.value = sciExpr; }
-    function sciClear() { sciExpr = ""; disp.value = ""; }
-    function sciEval() {
-      try {
-        const res = Function('"use strict";return (' + sciExpr + ')')();
-        sciExpr = String(Number(res.toFixed(8)));
-        disp.value = sciExpr;
-      } catch { disp.value = "Error"; sciExpr = ""; }
-    }
-    function sciFn(fn) {
-      const val = parseFloat(disp.value);
-      if (isNaN(val)) return;
-      let res = 0;
-      if (fn === "sin") res = Math.sin(val * Math.PI / 180);
-      if (fn === "cos") res = Math.cos(val * Math.PI / 180);
-      if (fn === "tan") res = Math.tan(val * Math.PI / 180);
-      if (fn === "log") res = Math.log10(val);
-      if (fn === "ln") res = Math.log(val);
-      if (fn === "sqrt") res = Math.sqrt(val);
-      sciExpr = String(Number(res.toFixed(6)));
-      disp.value = sciExpr;
-    }
-
-    // 3. GPA & Percentage Calculator
-    function calcAcademic() {
-      const obt = parseFloat(document.getElementById("obtMarks").value);
-      const tot = parseFloat(document.getElementById("totMarks").value);
-      const out = document.getElementById("gpaResult");
-      if (!tot || tot <= 0 || isNaN(obt)) { out.textContent = "Please enter valid marks."; return; }
-      const pct = (obt / tot) * 100;
-      const gpa = Math.min(4.0, (pct / 25)).toFixed(2);
-      let grade = "F";
-      if (pct >= 90) grade = "A+";
-      else if (pct >= 80) grade = "A";
-      else if (pct >= 70) grade = "B+";
-      else if (pct >= 60) grade = "B";
-      else if (pct >= 50) grade = "C+";
-      else if (pct >= 40) grade = "C";
-      out.textContent = `Percentage: ${pct.toFixed(2)}% | GPA: ${gpa} | Grade: ${grade}`;
-    }
-
-    // 4. Typing Speed, Accuracy & Errors
-    let tStart = null;
-    function runTypingTest() {
-      const sample = document.getElementById("typeSample").textContent;
-      const typed = document.getElementById("typeBox").value;
-      if (!tStart && typed.length > 0) tStart = Date.now();
-      let errors = 0;
-      for (let i = 0; i < typed.length; i++) {
-        if (typed[i] !== sample[i]) errors++;
+    const chapters = [
+      {
+        id: "calc",
+        title: "Scientific Calculator",
+        content: "<p>Quick expression evaluator for engineering calculations:</p><input id='calcIn' placeholder='e.g. (25 * 4) + Math.sqrt(144)' style='width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin:10px 0;' /><button class='btn-primary' onclick=\"document.getElementById('calcOut').innerText='Result: '+eval(document.getElementById('calcIn').value)\">Calculate</button><p id='calcOut' style='margin-top:12px;font-weight:700;color:var(--primary);'></p>"
+      },
+      {
+        id: "gpa",
+        title: "GPA / Percentage Converter",
+        content: "<p>Convert TU / PU CGPA (out of 4.0) to Percentage:</p><input id='gpaIn' type='number' step='0.01' placeholder='Enter GPA (e.g. 3.65)' style='width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin:10px 0;' /><button class='btn-primary' onclick=\"document.getElementById('gpaOut').innerText='Approx Percentage: '+(document.getElementById('gpaIn').value*25).toFixed(2)+'%'\">Convert</button><p id='gpaOut' style='margin-top:12px;font-weight:700;color:var(--primary);'></p>"
+      },
+      {
+        id: "typing",
+        title: "Loksewa Typing Speed Test",
+        content: "<p>Type this line accurately: <strong>Nepal Engineering Council registration exam builds strong computer fundamentals.</strong></p><input id='typeIn' placeholder='Start typing here...' style='width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin:10px 0;' />"
+      },
+      {
+        id: "conv",
+        title: "Number Base Converter (Bin / Dec / Hex)",
+        content: "<p>Enter a Decimal number to convert:</p><input id='decIn' type='number' placeholder='e.g. 255' style='width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin:10px 0;' /><button class='btn-primary' onclick=\"const n=parseInt(document.getElementById('decIn').value);document.getElementById('baseOut').innerText='Binary: '+n.toString(2)+' | Octal: '+n.toString(8)+' | Hex: '+n.toString(16).toUpperCase()\">Convert</button><p id='baseOut' style='margin-top:12px;font-weight:700;color:var(--primary);'></p>"
       }
-      const acc = typed.length > 0 ? Math.max(0, Math.round(((typed.length - errors) / typed.length) * 100)) : 100;
-      const mins = tStart ? (Date.now() - tStart) / 60000 : 0;
-      const words = typed.trim().split(/\s+/).filter(Boolean).length;
-      const wpm = mins > 0 ? Math.round(words / mins) : 0;
-      document.getElementById("typeStats").textContent = `Speed: ${wpm} WPM | Accuracy: ${acc}% | Errors: ${errors}`;
-    }
-    function resetTyping() {
-      tStart = null;
-      document.getElementById("typeBox").value = "";
-      document.getElementById("typeStats").textContent = "Speed: 0 WPM | Accuracy: 100% | Errors: 0";
-    }
-
-    // 5. Unit & Storage Converter
-    function convertUnits() {
-      const cat = document.getElementById("unitCat").value;
-      const v = parseFloat(document.getElementById("unitVal").value);
-      const out = document.getElementById("unitOut");
-      if (isNaN(v)) { out.textContent = "Enter a number above to convert units instantly."; return; }
-      if (cat === "data") {
-        out.innerHTML = `${v} MB = <b>${(v * 1024).toFixed(2)} KB</b> | <b>${(v / 1024).toFixed(4)} GB</b> | <b>${(v * 1048576).toLocaleString()} Bytes</b>`;
-      } else if (cat === "temp") {
-        out.innerHTML = `${v}°C = <b>${((v * 9/5) + 32).toFixed(2)}°F</b> | <b>${(v + 273.15).toFixed(2)} K</b>`;
-      } else {
-        out.innerHTML = `${v} Meters = <b>${(v / 1000).toFixed(4)} km</b> | <b>${(v * 3.28084).toFixed(2)} ft</b> | <b>${(v * 39.3701).toFixed(2)} in</b>`;
-      }
-    }
-
-    // 6. Number System Converter
-    function fromBase(base, val) {
-      const clean = val.trim();
-      const decEl = document.getElementById("numDec");
-      const binEl = document.getElementById("numBin");
-      const octEl = document.getElementById("numOct");
-      const hexEl = document.getElementById("numHex");
-      if (!clean) { decEl.value = binEl.value = octEl.value = hexEl.value = ""; return; }
-      const num = parseInt(clean, base);
-      if (isNaN(num)) return;
-      if (base !== 10) decEl.value = num.toString(10);
-      if (base !== 2) binEl.value = num.toString(2);
-      if (base !== 8) octEl.value = num.toString(8);
-      if (base !== 16) hexEl.value = num.toString(16).toUpperCase();
-    }
+    ];
+    initDocsPage("Student Tools", chapters);
   </script>
 </body>
 </html>
