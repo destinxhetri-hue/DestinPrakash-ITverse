@@ -5,47 +5,127 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Tools | DestinPrakash ITverse</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=13" />
 </head>
 <body>
-  <div id="sharedNav"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-wrap">
+        <img src="logo.jpg" alt="DestinPrakash ITverse" class="nav-logo" />
+        <span class="brand">Destin<span class="brand-accent">Prakash IT</span>verse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <div class="nav-dropdown">
+          <a href="notes-license.html" class="nav-drop-btn">Study Notes <span class="arrow">⌄</span></a>
+          <div class="dropdown-menu">
+            <a href="notes-license.html">License (NEC)</a>
+            <a href="notes-banking.html">Banking IT</a>
+            <a href="notes-nea.html">NEA IT</a>
+            <a href="notes-ntc.html">NTC IT</a>
+            <a href="notes-engineer-officer.html">PSC Engi/Off</a>
+            <a href="police-army.html">Police & Army IT</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="syllabus.html" class="nav-drop-btn">Syllabi <span class="arrow">⌄</span></a>
+          <div class="dropdown-menu">
+            <a href="syllabus.html#nec">License (NEC)</a>
+            <a href="syllabus.html#banking">Banking IT</a>
+            <a href="syllabus.html#nea">NEA IT</a>
+            <a href="syllabus.html#ntc">NTC IT</a>
+            <a href="syllabus.html#psc">PSC Engi/Off</a>
+            <a href="syllabus.html#police">Police & Army IT</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="mcq.html" class="nav-drop-btn">MCQ Tests <span class="arrow">⌄</span></a>
+          <div class="dropdown-menu">
+            <a href="mcq.html#nec">NEC License</a>
+            <a href="mcq.html#psc">PSC Technical</a>
+            <a href="mcq.html#gkiq">GK / IQ</a>
+            <a href="mcq.html#operator">C. Operator</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="past-papers.html" class="nav-drop-btn">Past Papers <span class="arrow">⌄</span></a>
+          <div class="dropdown-menu">
+            <a href="past-papers.html#ntcnea">NTC / NEA</a>
+            <a href="past-papers.html#psc">PSC Off/Eng</a>
+            <a href="past-papers.html#banking">Banking</a>
+            <a href="past-papers.html#operator">Com Tech/Operator</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="tools.html" class="nav-drop-btn">Tools <span class="arrow">⌄</span></a>
+          <div class="dropdown-menu">
+            <a href="tools.html#calc">Scientific Calculator</a>
+            <a href="tools.html#gpa">GPA / Percentage Calc</a>
+            <a href="tools.html#typing">Loksewa Typing Test</a>
+            <a href="tools.html#conv">Unit & Base Converter</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
 
   <div class="docs-layout">
-    <aside class="docs-sidebar" id="docsSidebar"></aside>
-    <main class="docs-content" id="docsContent"></main>
+    <aside class="docs-sidebar">
+      <div class="side-title">Student Tools</div>
+      <div class="side-sub">Select Utility</div>
+      <a href="#calc" class="side-item"><span>1. Scientific Calculator</span><span>›</span></a>
+      <a href="#gpa" class="side-item"><span>2. GPA / Percentage Calc</span><span>›</span></a>
+      <a href="#typing" class="side-item"><span>3. Loksewa Typing Test</span><span>›</span></a>
+      <a href="#conv" class="side-item"><span>4. Unit & Base Converter</span><span>›</span></a>
+    </aside>
+
+    <main class="docs-content">
+      <!-- Tool 1: Scientific Calculator -->
+      <section id="calc" style="padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:28px;">
+        <span class="eyebrow">TOOL 01</span>
+        <h2>1. Scientific Calculator</h2>
+        <p style="margin:10px 0;">Type any math expression (e.g., <code>(45 * 12) + Math.sqrt(625)</code> or <code>Math.pow(2, 10)</code>):</p>
+        <input id="calcIn" placeholder="Enter math expression..." style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:12px;background:var(--bg);color:var(--text);" />
+        <button class="btn-primary" onclick="try{document.getElementById('calcOut').innerText='Result: '+Function('return '+document.getElementById('calcIn').value)()}catch(e){document.getElementById('calcOut').innerText='Invalid Expression'}">Calculate</button>
+        <p id="calcOut" style="margin-top:12px;font-weight:700;color:var(--primary);"></p>
+      </section>
+
+      <!-- Tool 2: GPA / Percentage Converter -->
+      <section id="gpa" style="padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:28px;">
+        <span class="eyebrow">TOOL 02</span>
+        <h2>2. GPA / Percentage Converter (TU / PU)</h2>
+        <p style="margin:10px 0;">Enter your CGPA (out of 4.0) to calculate your approximate equivalent percentage:</p>
+        <input id="gpaIn" type="number" step="0.01" max="4" min="0" placeholder="e.g. 3.65" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:12px;background:var(--bg);color:var(--text);" />
+        <button class="btn-primary" onclick="const g=parseFloat(document.getElementById('gpaIn').value);document.getElementById('gpaOut').innerText=(g>=0&&g<=4)?'Equivalent Percentage: '+(g*25).toFixed(2)+'%':'Please enter a valid GPA between 0.0 and 4.0'">Convert to Percentage</button>
+        <p id="gpaOut" style="margin-top:12px;font-weight:700;color:var(--primary);"></p>
+      </section>
+
+      <!-- Tool 3: Loksewa Typing Speed Test -->
+      <section id="typing" style="padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:28px;">
+        <span class="eyebrow">TOOL 03</span>
+        <h2>3. Loksewa Typing Speed Test (WPM)</h2>
+        <p style="margin:10px 0;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;">Type this sentence: <strong>Public Service Commission Nepal conducts competitive computer operator and IT officer examinations.</strong></p>
+        <textarea id="typeBox" rows="3" placeholder="Click here and start typing to begin the timer..." onfocus="if(!window.typeStart)window.typeStart=Date.now()" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:12px;background:var(--bg);color:var(--text);"></textarea>
+        <button class="btn-primary" onclick="if(!window.typeStart){return;}const mins=(Date.now()-window.typeStart)/60000;const words=document.getElementById('typeBox').value.trim().split(/\s+/).filter(Boolean).length;document.getElementById('typeOut').innerText='Typing Speed: '+Math.round(words/mins)+' WPM ('+words+' words)';window.typeStart=0;">Check Typing Speed</button>
+        <p id="typeOut" style="margin-top:12px;font-weight:700;color:var(--primary);"></p>
+      </section>
+
+      <!-- Tool 4: Number Base & Storage Unit Converter -->
+      <section id="conv">
+        <span class="eyebrow">TOOL 04</span>
+        <h2>4. Number Base & Storage Unit Converter</h2>
+        <p style="margin:10px 0;">Enter a Decimal integer (Base-10) to convert into Binary, Octal, Hexadecimal, and KB/MB:</p>
+        <input id="baseIn" type="number" placeholder="e.g. 2048" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:12px;background:var(--bg);color:var(--text);" />
+        <button class="btn-primary" onclick="const n=parseInt(document.getElementById('baseIn').value);if(isNaN(n)){return;}document.getElementById('baseOut').innerText='Binary: '+n.toString(2)+'  |  Octal: '+n.toString(8)+'  |  Hex: '+n.toString(16).toUpperCase()+'  |  Storage: '+n+' Bytes = '+(n/1024).toFixed(2)+' KB'">Convert</button>
+        <p id="baseOut" style="margin-top:12px;font-weight:700;color:var(--primary);"></p>
+      </section>
+    </main>
   </div>
 
   <footer class="footer">
     <div class="footer-bottom">
-      © 2026 DestinPrakash ITverse (bprakash.com.np) • <a href="index.html">Home</a> • <a href="privacy.html">Privacy</a> • <a href="contact.html">Contact</a>
+      © 2026 DestinPrakash ITverse (bprakash.com.np) • <a href="index.html">Home</a> • <a href="privacy.html">Privacy Policy</a> • <a href="contact.html">Contact Us</a>
     </div>
   </footer>
-
-  <script src="docs-layout.js"></script>
-  <script>
-    const chapters = [
-      {
-        id: "calc",
-        title: "Scientific Calculator",
-        content: "<p>Quick expression evaluator for engineering calculations:</p><input id='calcIn' placeholder='e.g. (25 * 4) + Math.sqrt(144)' style='width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin:10px 0;' /><button class='btn-primary' onclick=\"document.getElementById('calcOut').innerText='Result: '+eval(document.getElementById('calcIn').value)\">Calculate</button><p id='calcOut' style='margin-top:12px;font-weight:700;color:var(--primary);'></p>"
-      },
-      {
-        id: "gpa",
-        title: "GPA / Percentage Converter",
-        content: "<p>Convert TU / PU CGPA (out of 4.0) to Percentage:</p><input id='gpaIn' type='number' step='0.01' placeholder='Enter GPA (e.g. 3.65)' style='width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin:10px 0;' /><button class='btn-primary' onclick=\"document.getElementById('gpaOut').innerText='Approx Percentage: '+(document.getElementById('gpaIn').value*25).toFixed(2)+'%'\">Convert</button><p id='gpaOut' style='margin-top:12px;font-weight:700;color:var(--primary);'></p>"
-      },
-      {
-        id: "typing",
-        title: "Loksewa Typing Speed Test",
-        content: "<p>Type this line accurately: <strong>Nepal Engineering Council registration exam builds strong computer fundamentals.</strong></p><input id='typeIn' placeholder='Start typing here...' style='width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin:10px 0;' />"
-      },
-      {
-        id: "conv",
-        title: "Number Base Converter (Bin / Dec / Hex)",
-        content: "<p>Enter a Decimal number to convert:</p><input id='decIn' type='number' placeholder='e.g. 255' style='width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin:10px 0;' /><button class='btn-primary' onclick=\"const n=parseInt(document.getElementById('decIn').value);document.getElementById('baseOut').innerText='Binary: '+n.toString(2)+' | Octal: '+n.toString(8)+' | Hex: '+n.toString(16).toUpperCase()\">Convert</button><p id='baseOut' style='margin-top:12px;font-weight:700;color:var(--primary);'></p>"
-      }
-    ];
-    initDocsPage("Student Tools", chapters);
-  </script>
 </body>
 </html>
