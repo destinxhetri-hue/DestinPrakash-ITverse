@@ -2,7 +2,66 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Syllabi | DestinPrakash ITverse</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="stylesheet" href="style.css?v=12" />
+</head>
+<body>
+  <div id="sharedNav"></div>
+
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="docsSidebar"></aside>
+    <main class="docs-content" id="docsContent"></main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      © 2026 DestinPrakash ITverse (bprakash.com.np) • <a href="index.html">Home</a> • <a href="privacy.html">Privacy</a> • <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="docs-layout.js"></script>
+  <script>
+    const chapters = [
+      {
+        id: "nec",
+        title: "NEC Computer Engineering Syllabus",
+        content: "<p>Official Nepal Engineering Council (NEC) Registration Examination syllabus overview:</p><ul><li>Chapters 1–2: Basic Electrical, Electronics, Digital Logic & Microprocessor</li><li>Chapters 3–9: Programming, COA, Networks, TOC, DSA, OS, DBMS & Software Engg</li><li>Chapter 10: Project Planning, Design & Implementation</li></ul>",
+        pdfName: "NEC_Computer_Syllabus.pdf",
+        pdfLink: "PASTE_DRIVE_LINK_HERE"
+      },
+      {
+        id: "loksewa",
+        title: "Loksewa PSC IT Syllabus (4th–7th)",
+        content: "<p>Public Service Commission (लोक सेवा आयोग) Computer Operator & IT Officer syllabus details.</p>",
+        pdfName: "Loksewa_IT_Syllabus.pdf",
+        pdfLink: "PASTE_DRIVE_LINK_HERE"
+      },
+      {
+        id: "banking",
+        title: "NRB / RBB Banking IT Syllabus",
+        content: "<p>Nepal Rastra Bank (NRB) and Rastriya Banijya Bank (RBB) IT Assistant / Officer syllabus.</p>",
+        pdfName: "Banking_IT_Syllabus.pdf",
+        pdfLink: "PASTE_DRIVE_LINK_HERE"
+      },
+      {
+        id: "tu",
+        title: "TU BSc CSIT / BCA Syllabus",
+        content: "<p>Tribhuvan University semester-wise curriculum and subject codes.</p>",
+        pdfName: "TU_CSIT_BCA_Syllabus.pdf",
+        pdfLink: "PASTE_DRIVE_LINK_HERE"
+      }
+    ];
+    initDocsPage("Official Syllabi", chapters);
+  </script>
+</body>
+</html>
+
   <title>Official Syllabi (NEC, Loksewa & CSIT) | DestinPrakash ITverse</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="stylesheet" href="style.css" />
