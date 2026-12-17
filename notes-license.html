@@ -121,11 +121,12 @@
       </section>
     `).join("");
 
-    function unlockPdf(t, p) {
+        function unlockPdf(t, p) {
       document.getElementById("qrTitle").innerText = t;
       document.getElementById("qrPrice").innerText = p;
-      const msg = encodeURIComponent(`Hello Prakash! I have paid ${p} for "${t}". Here is my payment screenshot:`);
-    document.getElementById("qrWa").href = "https://wa.me" + msg;
+      const phone = "9779812517976";
+      const msg = encodeURIComponent("Hello Prakash! I have paid " + p + " for " + t + ". My Gmail: ");
+      document.getElementById("qrWa").href = "https://whatsapp.com" + phone + "&text=" + msg;
       document.getElementById("qrBox").classList.remove("hidden");
     }
   </script>
