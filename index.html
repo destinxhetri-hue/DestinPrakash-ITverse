@@ -5,7 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DestinPrakash ITverse | Academic Resources & IT Exam Prep</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=10" />
+  <style>
+    /* Guaranteed Always-Working Dropdown Menus */
+    .nav-dropdown {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+      margin-bottom: -10px;
+    }
+    .nav-drop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .nav-drop-btn .arrow {
+      font-size: 0.78rem;
+      transition: transform 0.2s ease;
+    }
+    .nav-dropdown:hover .nav-drop-btn .arrow,
+    .nav-dropdown:focus-within .nav-drop-btn .arrow {
+      transform: rotate(180deg);
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 230px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 0;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+      z-index: 9999;
+    }
+    .nav-links .dropdown-menu a {
+      display: block !important;
+      padding: 11px 18px;
+      color: #0f172a !important;
+      font-size: 0.95rem;
+      font-weight: 500;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .nav-links .dropdown-menu a:hover {
+      background: #f1f5f9;
+      color: #1d4ed8 !important;
+    }
+    .nav-dropdown:hover .dropdown-menu,
+    .nav-dropdown:focus-within .dropdown-menu {
+      display: block !important;
+    }
+  </style>
 </head>
 <body>
   <header class="navbar">
