@@ -3,9 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MCQ Practice Tests | DestinPrakash ITverse</title>
+  <title>MCQ Mock Tests | DestinPrakash ITverse</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="stylesheet" href="style.css?v=13" />
+  <style>
+    .mock-topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    .mock-stats { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stat-pill { background: var(--alt-bg); color: var(--primary); padding: 6px 14px; border-radius: 99px; font-weight: 700; font-size: 0.9rem; }
+    .q-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    .q-title { font-weight: 700; font-size: 1.02rem; margin-bottom: 10px; }
+    .q-opt { display: block; width: 100%; text-align: left; padding: 11px 14px; margin-top: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; font-size: 0.95rem; transition: 0.15s; }
+    .q-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--alt-bg); }
+    .q-opt.correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #14532d !important; font-weight: 700; }
+    .q-opt.wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #7f1d1d !important; font-weight: 600; }
+    .side-item.active { background: var(--alt-bg); color: var(--primary); font-weight: 700; border-left: 3px solid var(--primary); }
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -39,12 +51,12 @@
           </div>
         </div>
         <div class="nav-dropdown">
-          <a href="mcq.html" class="nav-drop-btn">MCQ Tests <span class="arrow">⌄</span></a>
+          <a href="mcq.html#nec" class="nav-drop-btn">MCQ Tests <span class="arrow">⌄</span></a>
           <div class="dropdown-menu">
-            <a href="mcq.html#nec">NEC License</a>
-            <a href="mcq.html#psc">PSC Technical</a>
-            <a href="mcq.html#gkiq">GK / IQ</a>
-            <a href="mcq.html#operator">C. Operator</a>
+            <a href="mcq.html#nec" onclick="loadTest('nec')">NEC License</a>
+            <a href="mcq.html#psc" onclick="loadTest('psc')">PSC Technical</a>
+            <a href="mcq.html#gkiq" onclick="loadTest('gkiq')">GK / IQ</a>
+            <a href="mcq.html#operator" onclick="loadTest('operator')">C. Operator</a>
           </div>
         </div>
         <div class="nav-dropdown">
@@ -63,6 +75,7 @@
             <a href="tools.html#gpa">GPA / Percentage Calc</a>
             <a href="tools.html#typing">Loksewa Typing Test</a>
             <a href="tools.html#conv">Unit & Base Converter</a>
+            <a href="tools.html#date">Nepali Date Converter</a>
           </div>
         </div>
       </nav>
@@ -71,54 +84,34 @@
 
   <div class="docs-layout">
     <aside class="docs-sidebar">
-      <div class="side-title">MCQ Practice Tests</div>
-      <div class="side-sub">Select Category</div>
-      <a href="#nec" class="side-item"><span>1. NEC License</span><span>›</span></a>
-      <a href="#psc" class="side-item"><span>2. PSC Technical</span><span>›</span></a>
-      <a href="#gkiq" class="side-item"><span>3. GK / IQ</span><span>›</span></a>
-      <a href="#operator" class="side-item"><span>4. C. Operator</span><span>›</span></a>
+      <div class="side-title">MCQ Mock Tests</div>
+      <div class="side-sub">Choose One Test</div>
+      <a href="#nec" id="tab-nec" class="side-item" onclick="loadTest('nec')"><span>1. NEC License</span><span>›</span></a>
+      <a href="#psc" id="tab-psc" class="side-item" onclick="loadTest('psc')"><span>2. PSC Technical</span><span>›</span></a>
+      <a href="#gkiq" id="tab-gkiq" class="side-item" onclick="loadTest('gkiq')"><span>3. GK / IQ</span><span>›</span></a>
+      <a href="#operator" id="tab-operator" class="side-item" onclick="loadTest('operator')"><span>4. C. Operator</span><span>›</span></a>
     </aside>
 
     <main class="docs-content">
-      <section id="nec" style="padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:28px;">
-        <span class="eyebrow">MCQ SET 01</span>
-        <h2>1. NEC License MCQs</h2>
-        <p style="margin:10px 0;">Chapter-wise and full-length 100-mark objective question sets for Nepal Engineering Council Computer Engineering registration.</p>
-        <div class="pdf-card">
-          <strong>📄 NEC_License_MCQ_Bank.pdf</strong>
-          <a href="PASTE_NEC_MCQ_LINK" target="_blank" class="btn-primary" style="flex:0;">⬇ Open / Download</a>
+      <div class="mock-topbar">
+        <div>
+          <span class="eyebrow" id="testTag">MOCK TEST</span>
+          <h2 id="testTitle">NEC License Mock Test</h2>
         </div>
-      </section>
+        <div class="mock-stats">
+          <span class="stat-pill" id="scoreBox">Score: 0 / 0</span>
+          <button class="btn-outline" onclick="loadTest(currentCat)" style="padding:7px 14px;">↻ Reset Test</button>
+        </div>
+      </div>
 
-      <section id="psc" style="padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:28px;">
-        <span class="eyebrow">MCQ SET 02</span>
-        <h2>2. PSC Technical MCQs</h2>
-        <p style="margin:10px 0;">Loksewa IT Officer, Computer Engineer, NEA, NTC, and Banking technical multiple-choice practice sets.</p>
-        <div class="pdf-card">
-          <strong>📄 PSC_Technical_MCQs.pdf</strong>
-          <a href="PASTE_PSC_MCQ_LINK" target="_blank" class="btn-primary" style="flex:0;">⬇ Open / Download</a>
-        </div>
-      </section>
+      <!-- Questions Render Here Automatically -->
+      <div id="quizContainer"></div>
 
-      <section id="gkiq" style="padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:28px;">
-        <span class="eyebrow">MCQ SET 03</span>
-        <h2>3. GK / IQ Practice Sets</h2>
-        <p style="margin:10px 0;">General Knowledge (Nepal & World Geography, History, Constitution) and Logical Reasoning IQ questions for Loksewa First Paper.</p>
-        <div class="pdf-card">
-          <strong>📄 Loksewa_GK_IQ_MCQs.pdf</strong>
-          <a href="PASTE_GKIQ_MCQ_LINK" target="_blank" class="btn-primary" style="flex:0;">⬇ Open / Download</a>
-        </div>
-      </section>
-
-      <section id="operator">
-        <span class="eyebrow">MCQ SET 04</span>
-        <h2>4. Computer Operator MCQs</h2>
-        <p style="margin:10px 0;">Objective questions covering Computer Fundamentals, Operating Systems, MS Word/Excel/PowerPoint, DBMS, and Networking.</p>
-        <div class="pdf-card">
-          <strong>📄 Computer_Operator_MCQs.pdf</strong>
-          <a href="PASTE_OPERATOR_MCQ_LINK" target="_blank" class="btn-primary" style="flex:0;">⬇ Open / Download</a>
-        </div>
-      </section>
+      <!-- Optional PDF Link for Selected Topic -->
+      <div class="pdf-card" id="pdfBox">
+        <strong id="pdfLabel">📄 NEC_License_MCQ_Bank.pdf</strong>
+        <a id="pdfBtn" href="PASTE_NEC_MCQ_LINK" target="_blank" class="btn-primary" style="flex:0;">⬇ Download Full PDF</a>
+      </div>
     </main>
   </div>
 
@@ -127,5 +120,116 @@
       © 2026 DestinPrakash ITverse (bprakash.com.np) • <a href="index.html">Home</a> • <a href="privacy.html">Privacy Policy</a> • <a href="contact.html">Contact Us</a>
     </div>
   </footer>
+
+  <script>
+    // =========================================================
+    // ADD OR EDIT YOUR MOCK TEST QUESTIONS BELOW (0=A, 1=B, 2=C, 3=D)
+    // =========================================================
+    const mcqBank = {
+      nec: {
+        title: "1. NEC License Mock Test (Computer Engineering)",
+        pdfName: "NEC_License_MCQ_Bank.pdf",
+        pdfLink: "PASTE_NEC_MCQ_LINK",
+        questions: [
+          { q: "Which layer of the OSI model is responsible for logical addressing and routing?", opts: ["Data Link Layer", "Network Layer", "Transport Layer", "Session Layer"], ans: 1 },
+          { q: "What is the worst-case time complexity of Binary Search?", opts: ["O(n)", "O(n log n)", "O(log n)", "O(1)"], ans: 2 },
+          { q: "Which flip-flop eliminates the invalid state problem of an SR flip-flop?", opts: ["D Flip-Flop", "JK Flip-Flop", "T Flip-Flop", "Master-Slave SR"], ans: 1 }
+        ]
+      },
+      psc: {
+        title: "2. PSC Technical Mock Test (IT Officer / Engineer)",
+        pdfName: "PSC_Technical_MCQs.pdf",
+        pdfLink: "PASTE_PSC_MCQ_LINK",
+        questions: [
+          { q: "Which normal form eliminates transitive functional dependency in DBMS?", opts: ["1NF", "2NF", "3NF", "BCNF"], ans: 2 },
+          { q: "Which protocol dynamically assigns IPv4 addresses to hosts on a network?", opts: ["DNS", "DHCP", "ARP", "SNMP"], ans: 1 },
+          { q: "In Linux, which command is used to change file permissions?", opts: ["chown", "chmod", "chgrp", "ls -l"], ans: 1 }
+        ]
+      },
+      gkiq: {
+        title: "3. Loksewa GK / IQ Mock Test (First Paper)",
+        pdfName: "Loksewa_GK_IQ_MCQs.pdf",
+        pdfLink: "PASTE_GKIQ_MCQ_LINK",
+        questions: [
+          { q: "How many districts are there in Bagmati Province of Nepal?", opts: ["11", "12", "13", "14"], ans: 2 },
+          { q: "Find the next number in the series: 2, 6, 12, 20, 30, ?", opts: ["36", "40", "42", "44"], ans: 2 },
+          { q: "Which article of the Constitution of Nepal guarantees the Right to Information?", opts: ["Article 26", "Article 27", "Article 28", "Article 29"], ans: 1 }
+        ]
+      },
+      operator: {
+        title: "4. Computer Operator Mock Test",
+        pdfName: "Computer_Operator_MCQs.pdf",
+        pdfLink: "PASTE_OPERATOR_MCQ_LINK",
+        questions: [
+          { q: "Which shortcut key inserts a hyperlink in MS Word?", opts: ["Ctrl + H", "Ctrl + K", "Ctrl + L", "Ctrl + M"], ans: 1 },
+          { q: "In MS Excel, every formula must begin with which symbol?", opts: ["#", "@", "=", "&"], ans: 2 },
+          { q: "Which memory is volatile and loses its data when power is turned off?", opts: ["ROM", "SSD", "RAM", "Flash Drive"], ans: 2 }
+        ]
+      }
+    };
+
+    let currentCat = "nec";
+    let score = 0;
+    let answered = 0;
+
+    function loadTest(cat) {
+      if (!mcqBank[cat]) cat = "nec";
+      currentCat = cat;
+      score = 0;
+      answered = 0;
+
+      // Highlight active topic in left sidebar
+      document.querySelectorAll(".side-item").forEach(el => el.classList.remove("active"));
+      const activeTab = document.getElementById("tab-" + cat);
+      if (activeTab) activeTab.classList.add("active");
+
+      const data = mcqBank[cat];
+      document.getElementById("testTitle").innerText = data.title;
+      document.getElementById("pdfLabel").innerText = "📄 " + data.pdfName;
+      document.getElementById("pdfBtn").href = data.pdfLink;
+      document.getElementById("scoreBox").innerText = `Score: 0 / ${data.questions.length}`;
+
+      const box = document.getElementById("quizContainer");
+      box.innerHTML = data.questions.map((item, qi) => `
+        <div class="q-card" id="qcard-${qi}">
+          <div class="q-title">Q${qi + 1}. ${item.q}</div>
+          ${item.opts.map((opt, oi) => `
+            <button class="q-opt" onclick="checkAns(${qi}, ${oi}, this)">
+              ${String.fromCharCode(65 + oi)}) ${opt}
+            </button>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function checkAns(qi, oi, btn) {
+      const card = document.getElementById("qcard-" + qi);
+      if (card.dataset.done) return;
+      card.dataset.done = "1";
+      answered++;
+
+      const correctIdx = mcqBank[currentCat].questions[qi].ans;
+      const buttons = card.querySelectorAll(".q-opt");
+      buttons.forEach(b => b.disabled = true);
+
+      if (oi === correctIdx) {
+        btn.classList.add("correct");
+        score++;
+      } else {
+        btn.classList.add("wrong");
+        buttons[correctIdx].classList.add("correct");
+      }
+
+      const total = mcqBank[currentCat].questions.length;
+      document.getElementById("scoreBox").innerText = `Score: ${score} / ${total}`;
+    }
+
+    function initFromHash() {
+      const hash = window.location.hash.replace("#", "");
+      loadTest(mcqBank[hash] ? hash : "nec");
+    }
+    window.addEventListener("hashchange", initFromHash);
+    initFromHash();
+  </script>
 </body>
 </html>
