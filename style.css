@@ -35,6 +35,17 @@ body { background: var(--bg); color: var(--text); line-height: 1.6; transition: 
 .nav-links a:hover { color: #38bdf8; }
 .tech-btn { background: rgba(56,189,248,0.15); border: 1px solid #38bdf8; color: #7dd3fc; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
 
+/* Clean White Dropdown Menus */
+.nav-dropdown { position: relative; display: inline-block; }
+.nav-drop-btn { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.nav-drop-btn .arrow { font-size: 0.75rem; transition: transform 0.2s ease; }
+.nav-dropdown:hover .nav-drop-btn .arrow { transform: rotate(180deg); }
+.dropdown-menu { display: none; position: absolute; top: 100%; left: 0; margin-top: 8px; min-width: 225px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px 0; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15); z-index: 1000; }
+.dropdown-menu::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+.nav-links .dropdown-menu a { display: block; padding: 11px 18px; color: #0f172a; font-size: 0.95rem; font-weight: 500; white-space: nowrap; }
+.nav-links .dropdown-menu a:hover { background: #f1f5f9; color: #1d4ed8; }
+.nav-dropdown:hover .dropdown-menu { display: block; }
+
 /* Split Hero */
 .hero { background: linear-gradient(135deg, #090d16 0%, #0f172a 55%, #1e3a8a 100%); color: #fff; padding: 68px 0; }
 .hero-grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 36px; align-items: center; }
@@ -122,6 +133,3 @@ body { background: var(--bg); color: var(--text); line-height: 1.6; transition: 
 .modal-actions { display: flex; flex-direction: column; gap: 10px; }
 
 @media (max-width: 780px) {
-  .hero-grid { grid-template-columns: 1fr; text-align: center; }
-  .hero-btns { justify-content: center; }
-}
