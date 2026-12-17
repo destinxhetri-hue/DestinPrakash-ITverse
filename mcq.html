@@ -3,82 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEC & Loksewa IT MCQ Practice Tests | DestinPrakash ITverse</title>
+  <title>MCQ Practice Tests | DestinPrakash ITverse</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand-wrap">
-        <img src="logo.jpg" alt="DestinPrakash ITverse" class="nav-logo" />
-        <span class="brand">Destin<span class="brand-accent">Prakash IT</span>verse</span>
-      </a>
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="notes.html">Study Notes</a>
-        <a href="syllabus.html">Syllabi</a>
-        <a href="mcq.html">MCQ Tests</a>
-        <a href="past-papers.html">Past Papers</a>
-        <a href="tools.html">Tools</a>
-      </nav>
-    </div>
-  </header>
+  <div id="sharedNav"></div>
 
-  <main class="container section">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">INTERACTIVE EXAM SIMULATOR</span>
-        <h1>NEC License & Loksewa IT MCQ Practice</h1>
-      </div>
-    </div>
-
-    <div class="quiz-panel">
-      <div class="quiz-header">
-        <div>
-          <span class="eyebrow">LIVE SCORE TRACKER</span>
-          <h2>Practice Question Bank</h2>
-        </div>
-        <span id="scoreBadge" class="score-badge">Score: 0 / 0</span>
-      </div>
-      <p id="quizQ" class="quiz-question">Loading question...</p>
-      <div id="quizOpts" class="quiz-options"></div>
-      <p id="quizMsg" class="quiz-msg"></p>
-      <button id="nextQBtn" class="btn-outline">Next Question →</button>
-    </div>
-  </main>
-
-  <section class="section alt-bg">
-    <div class="container">
-      <div class="center-head">
-        <span class="eyebrow">EXAM TIPS</span>
-        <h2>How to Maximize Your MCQ Score</h2>
-      </div>
-      <div class="cards-grid">
-        <div class="card">
-          <span class="card-badge">Tip 1 • No Negative Marking</span>
-          <h3>Attempt Every Question</h3>
-          <p>Both the NEC Engineering License exam and Loksewa first-paper objective sets carry no negative marking—never leave an answer blank.</p>
-        </div>
-        <div class="card">
-          <span class="card-badge">Tip 2 • Time Management</span>
-          <h3>Target 1 Minute Per Question</h3>
-          <p>With 100 questions in 120 minutes, solve direct definition questions first and save numerical scheduling or subnetting questions for the end.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" id="docsSidebar"></aside>
+    <main class="docs-content" id="docsContent"></main>
+  </div>
 
   <footer class="footer">
     <div class="footer-bottom">
-      © 2026 DestinPrakash ITverse (bprakash.com.np) • 
-      <a href="index.html">Home</a> • 
-      <a href="privacy.html">Privacy Policy</a> • 
-      <a href="terms.html">Terms</a> • 
-      <a href="contact.html">Contact</a>
+      © 2026 DestinPrakash ITverse (bprakash.com.np) • <a href="index.html">Home</a> • <a href="privacy.html">Privacy</a> • <a href="contact.html">Contact</a>
     </div>
   </footer>
 
-  <script src="notes.js"></script>
+  <script src="docs-layout.js"></script>
+  <script>
+    const chapters = [
+      {
+        id: "nec",
+        title: "NEC License Mock Test (100 Marks)",
+        content: "<p><strong>Q1. Which OSI layer handles logical addressing (IP)?</strong><br>A) Data Link &nbsp; B) <strong>Network (Correct)</strong> &nbsp; C) Transport &nbsp; D) Session</p><p><em>Add more MCQs or embed your quiz form right inside this content block later.</em></p>",
+        pdfName: "NEC_200_MCQ_Bank.pdf",
+        pdfLink: "PASTE_DRIVE_LINK_HERE"
+      },
+      {
+        id: "loksewa",
+        title: "Loksewa IT MCQs",
+        content: "<p>Practice multiple-choice questions for PSC Computer Operator & Computer Engineer exams.</p>",
+        pdfName: "Loksewa_MCQ_Set.pdf",
+        pdfLink: "PASTE_DRIVE_LINK_HERE"
+      },
+      {
+        id: "banking",
+        title: "Banking IT (NRB / RBB) MCQs",
+        content: "<p>Database, Networking, Cyber Security, and Core Banking MCQs.</p>",
+        pdfName: "Banking_IT_MCQs.pdf",
+        pdfLink: "PASTE_DRIVE_LINK_HERE"
+      }
+    ];
+    initDocsPage("MCQ Practice Bank", chapters);
+  </script>
 </body>
 </html>
