@@ -6,6 +6,16 @@
   <title>Student Tools | DestinPrakash ITverse</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="stylesheet" href="style.css?v=13" />
+  <style>
+    .tool-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .tool-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--alt-bg); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .calc-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    .calc-pad button { padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-weight: 700; cursor: pointer; }
+    .calc-pad button:hover { border-color: var(--primary); color: var(--primary); }
+    .calc-pad .eq-btn { background: #2563eb; color: #fff; border: none; }
+    .tool-field { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-bottom: 10px; font-size: 0.95rem; }
+    .tool-res { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--alt-bg); color: var(--primary); font-weight: 700; font-size: 0.92rem; min-height: 40px; }
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -63,69 +73,205 @@
             <a href="tools.html#gpa">GPA / Percentage Calc</a>
             <a href="tools.html#typing">Loksewa Typing Test</a>
             <a href="tools.html#conv">Unit & Base Converter</a>
+            <a href="tools.html#date">Nepali Date Converter</a>
           </div>
         </div>
       </nav>
     </div>
   </header>
 
-  <div class="docs-layout">
-    <aside class="docs-sidebar">
-      <div class="side-title">Student Tools</div>
-      <div class="side-sub">Select Utility</div>
-      <a href="#calc" class="side-item"><span>1. Scientific Calculator</span><span>›</span></a>
-      <a href="#gpa" class="side-item"><span>2. GPA / Percentage Calc</span><span>›</span></a>
-      <a href="#typing" class="side-item"><span>3. Loksewa Typing Test</span><span>›</span></a>
-      <a href="#conv" class="side-item"><span>4. Unit & Base Converter</span><span>›</span></a>
-    </aside>
+  <main class="container section">
+    <div class="center-head">
+      <span class="eyebrow">STUDENT UTILITIES</span>
+      <h1>Interactive Engineering & Loksewa Tools</h1>
+      <p style="color:var(--muted);margin-top:6px;">Fast, offline-ready calculators and converters for NEC, PSC, and TU/PU students.</p>
+    </div>
 
-    <main class="docs-content">
-      <!-- Tool 1: Scientific Calculator -->
-      <section id="calc" style="padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:28px;">
-        <span class="eyebrow">TOOL 01</span>
-        <h2>1. Scientific Calculator</h2>
-        <p style="margin:10px 0;">Type any math expression (e.g., <code>(45 * 12) + Math.sqrt(625)</code> or <code>Math.pow(2, 10)</code>):</p>
-        <input id="calcIn" placeholder="Enter math expression..." style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:12px;background:var(--bg);color:var(--text);" />
-        <button class="btn-primary" onclick="try{document.getElementById('calcOut').innerText='Result: '+Function('return '+document.getElementById('calcIn').value)()}catch(e){document.getElementById('calcOut').innerText='Invalid Expression'}">Calculate</button>
-        <p id="calcOut" style="margin-top:12px;font-weight:700;color:var(--primary);"></p>
-      </section>
+    <div class="tools-grid">
+      <!-- 1. Scientific Calculator -->
+      <div id="calc" class="tool-box">
+        <div class="tool-head">
+          <div class="tool-icon">🧮</div>
+          <div><h3>Scientific Calculator</h3><span style="font-size:0.8rem;color:var(--muted);">Trig, Log, Power & Arithmetic</span></div>
+        </div>
+        <input id="calcDisp" class="tool-field" placeholder="0" readonly style="text-align:right;font-weight:700;font-size:1.1rem;" />
+        <div class="calc-pad">
+          <button onclick="cAdd('Math.sin(')">sin</button>
+          <button onclick="cAdd('Math.cos(')">cos</button>
+          <button onclick="cAdd('Math.tan(')">tan</button>
+          <button onclick="cClr()" style="color:#dc2626;">AC</button>
+          <button onclick="cAdd('Math.sqrt(')">√</button>
+          <button onclick="cAdd('Math.log10(')">log</button>
+          <button onclick="cAdd('**')">xʸ</button>
+          <button onclick="cAdd('/')">÷</button>
+          <button onclick="cAdd('7')">7</button>
+          <button onclick="cAdd('8')">8</button>
+          <button onclick="cAdd('9')">9</button>
+          <button onclick="cAdd('*')">×</button>
+          <button onclick="cAdd('4')">4</button>
+          <button onclick="cAdd('5')">5</button>
+          <button onclick="cAdd('6')">6</button>
+          <button onclick="cAdd('-')">−</button>
+          <button onclick="cAdd('1')">1</button>
+          <button onclick="cAdd('2')">2</button>
+          <button onclick="cAdd('3')">3</button>
+          <button onclick="cAdd('+')">+</button>
+          <button onclick="cAdd('0')">0</button>
+          <button onclick="cAdd('.')">.</button>
+          <button onclick="cAdd(')')">)</button>
+          <button class="eq-btn" onclick="cEq()">=</button>
+        </div>
+      </div>
 
-      <!-- Tool 2: GPA / Percentage Converter -->
-      <section id="gpa" style="padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:28px;">
-        <span class="eyebrow">TOOL 02</span>
-        <h2>2. GPA / Percentage Converter (TU / PU)</h2>
-        <p style="margin:10px 0;">Enter your CGPA (out of 4.0) to calculate your approximate equivalent percentage:</p>
-        <input id="gpaIn" type="number" step="0.01" max="4" min="0" placeholder="e.g. 3.65" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:12px;background:var(--bg);color:var(--text);" />
-        <button class="btn-primary" onclick="const g=parseFloat(document.getElementById('gpaIn').value);document.getElementById('gpaOut').innerText=(g>=0&&g<=4)?'Equivalent Percentage: '+(g*25).toFixed(2)+'%':'Please enter a valid GPA between 0.0 and 4.0'">Convert to Percentage</button>
-        <p id="gpaOut" style="margin-top:12px;font-weight:700;color:var(--primary);"></p>
-      </section>
+      <!-- 2. GPA / Percentage Calculator -->
+      <div id="gpa" class="tool-box">
+        <div class="tool-head">
+          <div class="tool-icon">🎓</div>
+          <div><h3>GPA ↔ Percentage</h3><span style="font-size:0.8rem;color:var(--muted);">TU / PU / PoU Conversion</span></div>
+        </div>
+        <select id="gpaMode" class="tool-field">
+          <option value="g2p">CGPA (4.0 Scale) → Percentage</option>
+          <option value="p2g">Percentage (%) → CGPA (4.0 Scale)</option>
+        </select>
+        <input id="gpaVal" type="number" step="0.01" class="tool-field" placeholder="Enter CGPA (e.g. 3.68) or % (e.g. 78.5)" />
+        <button class="btn-primary full-w" onclick="calcGpa()">Convert Score</button>
+        <div id="gpaOut" class="tool-res">Result will appear here</div>
+      </div>
 
-      <!-- Tool 3: Loksewa Typing Speed Test -->
-      <section id="typing" style="padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:28px;">
-        <span class="eyebrow">TOOL 03</span>
-        <h2>3. Loksewa Typing Speed Test (WPM)</h2>
-        <p style="margin:10px 0;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;">Type this sentence: <strong>Public Service Commission Nepal conducts competitive computer operator and IT officer examinations.</strong></p>
-        <textarea id="typeBox" rows="3" placeholder="Click here and start typing to begin the timer..." onfocus="if(!window.typeStart)window.typeStart=Date.now()" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:12px;background:var(--bg);color:var(--text);"></textarea>
-        <button class="btn-primary" onclick="if(!window.typeStart){return;}const mins=(Date.now()-window.typeStart)/60000;const words=document.getElementById('typeBox').value.trim().split(/\s+/).filter(Boolean).length;document.getElementById('typeOut').innerText='Typing Speed: '+Math.round(words/mins)+' WPM ('+words+' words)';window.typeStart=0;">Check Typing Speed</button>
-        <p id="typeOut" style="margin-top:12px;font-weight:700;color:var(--primary);"></p>
-      </section>
+      <!-- 3. Loksewa Typing Speed & Accuracy Test -->
+      <div id="typing" class="tool-box">
+        <div class="tool-head">
+          <div class="tool-icon">⌨️</div>
+          <div><h3>Loksewa Typing Test</h3><span style="font-size:0.8rem;color:var(--muted);">Live WPM & Accuracy Check</span></div>
+        </div>
+        <div id="typePrompt" class="tool-prompt">Public Service Commission Nepal conducts competitive computer operator examinations.</div>
+        <textarea id="typeInput" rows="3" class="tool-field" placeholder="Start typing here to start timer..." oninput="startTimer()"></textarea>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-primary" onclick="finishTyping()">Check WPM & Accuracy</button>
+          <button class="btn-outline" onclick="resetTyping()">Reset</button>
+        </div>
+        <div id="typeOut" class="tool-res">Speed: 0 WPM | Accuracy: 0%</div>
+      </div>
 
-      <!-- Tool 4: Number Base & Storage Unit Converter -->
-      <section id="conv">
-        <span class="eyebrow">TOOL 04</span>
-        <h2>4. Number Base & Storage Unit Converter</h2>
-        <p style="margin:10px 0;">Enter a Decimal integer (Base-10) to convert into Binary, Octal, Hexadecimal, and KB/MB:</p>
-        <input id="baseIn" type="number" placeholder="e.g. 2048" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:12px;background:var(--bg);color:var(--text);" />
-        <button class="btn-primary" onclick="const n=parseInt(document.getElementById('baseIn').value);if(isNaN(n)){return;}document.getElementById('baseOut').innerText='Binary: '+n.toString(2)+'  |  Octal: '+n.toString(8)+'  |  Hex: '+n.toString(16).toUpperCase()+'  |  Storage: '+n+' Bytes = '+(n/1024).toFixed(2)+' KB'">Convert</button>
-        <p id="baseOut" style="margin-top:12px;font-weight:700;color:var(--primary);"></p>
-      </section>
-    </main>
-  </div>
+      <!-- 4. Number Base & Storage Unit Converter -->
+      <div id="conv" class="tool-box">
+        <div class="tool-head">
+          <div class="tool-icon">🔢</div>
+          <div><h3>Base & Storage Converter</h3><span style="font-size:0.8rem;color:var(--muted);">Bin / Oct / Hex & Bytes / MB / GB</span></div>
+        </div>
+        <input id="numIn" type="number" class="tool-field" placeholder="Enter Decimal Integer (e.g. 1024)" />
+        <button class="btn-primary full-w" onclick="convBase()">Convert All Bases & Units</button>
+        <div id="baseOut" class="tool-res">Binary | Octal | Hex | Storage</div>
+      </div>
+
+      <!-- 5. Nepali Date Converter (BS <-> AD) -->
+      <div id="date" class="tool-box">
+        <div class="tool-head">
+          <div class="tool-icon">📅</div>
+          <div><h3>Nepali Date Converter</h3><span style="font-size:0.8rem;color:var(--muted);">BS ↔ AD for PSC & NEC Forms</span></div>
+        </div>
+        <select id="dateDir" class="tool-field">
+          <option value="bs2ad">BS → AD (विक्रम संवत् to AD)</option>
+          <option value="ad2bs">AD → BS (AD to विक्रम संवत्)</option>
+        </select>
+        <input id="dateIn" class="tool-field" placeholder="YYYY-MM-DD (e.g. 2058-05-15)" />
+        <button class="btn-primary full-w" onclick="convDate()">Convert Date</button>
+        <div id="dateOut" class="tool-res">Converted date will appear here</div>
+      </div>
+
+      <!-- 6. Quick MCQ Simulator Launcher -->
+      <div class="tool-box">
+        <div class="tool-head">
+          <div class="tool-icon">📝</div>
+          <div><h3>NEC & Loksewa MCQ Bank</h3><span style="font-size:0.8rem;color:var(--muted);">Instant Self-Assessment Sets</span></div>
+        </div>
+        <p style="margin:10px 0 16px;color:var(--muted);font-size:0.92rem;">Practice chapter-wise objective questions for NEC Computer Engineering, PSC Technical, GK/IQ, and Computer Operator.</p>
+        <a href="mcq.html" class="btn-primary full-w">Launch MCQ Practice →</a>
+      </div>
+    </div>
+  </main>
 
   <footer class="footer">
     <div class="footer-bottom">
       © 2026 DestinPrakash ITverse (bprakash.com.np) • <a href="index.html">Home</a> • <a href="privacy.html">Privacy Policy</a> • <a href="contact.html">Contact Us</a>
     </div>
   </footer>
+
+  <script>
+    let expr = "";
+    function cAdd(v) { expr += v; document.getElementById("calcDisp").value = expr; }
+    function cClr() { expr = ""; document.getElementById("calcDisp").value = ""; }
+    function cEq() {
+      try {
+        const res = Function("return " + expr)();
+        expr = String(Number(res.toFixed(6)));
+        document.getElementById("calcDisp").value = expr;
+      } catch (e) {
+        document.getElementById("calcDisp").value = "Error";
+        expr = "";
+      }
+    }
+
+    function calcGpa() {
+      const mode = document.getElementById("gpaMode").value;
+      const val = parseFloat(document.getElementById("gpaVal").value);
+      const out = document.getElementById("gpaOut");
+      if (isNaN(val)) { out.innerText = "Please enter a valid number."; return; }
+      if (mode === "g2p") {
+        out.innerText = (val >= 0 && val <= 4) ? `Approx Percentage: ${(val * 25).toFixed(2)}%` : "Enter GPA between 0.0 and 4.0";
+      } else {
+        out.innerText = (val >= 0 && val <= 100) ? `Approx CGPA: ${(val / 25).toFixed(2)} / 4.0` : "Enter % between 0 and 100";
+      }
+    }
+
+    let tStart = 0;
+    function startTimer() { if (!tStart) tStart = Date.now(); }
+    function finishTyping() {
+      if (!tStart) return;
+      const mins = (Date.now() - tStart) / 60000;
+      const target = document.getElementById("typePrompt").innerText.trim();
+      const typed = document.getElementById("typeInput").value.trim();
+      const words = typed.split(/\s+/).filter(Boolean).length;
+      const wpm = Math.round(words / mins);
+      let matches = 0;
+      for (let i = 0; i < Math.min(target.length, typed.length); i++) {
+        if (target[i] === typed[i]) matches++;
+      }
+      const acc = target.length ? Math.round((matches / target.length) * 100) : 0;
+      document.getElementById("typeOut").innerText = `Speed: ${wpm} WPM | Accuracy: ${acc}%`;
+      tStart = 0;
+    }
+    function resetTyping() {
+      tStart = 0;
+      document.getElementById("typeInput").value = "";
+      document.getElementById("typeOut").innerText = "Speed: 0 WPM | Accuracy: 0%";
+    }
+
+    function convBase() {
+      const n = parseInt(document.getElementById("numIn").value);
+      if (isNaN(n)) return;
+      document.getElementById("baseOut").innerHTML =
+        `Bin: ${n.toString(2)} | Oct: ${n.toString(8)} | Hex: ${n.toString(16).toUpperCase()}<br>` +
+        `${n} Bytes = ${(n / 1024).toFixed(2)} KB = ${(n / (1024 * 1024)).toFixed(4)} MB`;
+    }
+
+    function convDate() {
+      const parts = document.getElementById("dateIn").value.trim().split(/[-/]/).map(Number);
+      const out = document.getElementById("dateOut");
+      if (parts.length !== 3 || parts.some(isNaN)) { out.innerText = "Use YYYY-MM-DD format (e.g. 2058-05-15)"; return; }
+      let [y, m, d] = parts;
+      if (document.getElementById("dateDir").value === "bs2ad") {
+        d -= 17; if (d < 1) { d += 30; m -= 1; }
+        m -= 8; if (m < 1) { m += 12; y -= 1; }
+        y -= 56;
+        out.innerText = `Approx AD: ${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      } else {
+        d += 17; if (d > 30) { d -= 30; m += 1; }
+        m += 8; if (m > 12) { m -= 12; y += 1; }
+        y += 56;
+        out.innerText = `Approx BS: ${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      }
+    }
+  </script>
 </body>
 </html>
