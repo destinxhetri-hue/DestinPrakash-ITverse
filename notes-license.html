@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEC License Notes | DestinPrakash ITverse</title>
+  <title>NEC License Notes | ITverse</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="stylesheet" href="style.css?v=13" />
 </head>
@@ -11,7 +11,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand-wrap">
-        <img src="logo.jpg" alt="DestinPrakash ITverse" class="nav-logo" />
+        <img src="logo.jpg" alt="Logo" class="nav-logo" />
         <span class="brand">Destin<span class="brand-accent">Prakash IT</span>verse</span>
       </a>
       <nav class="nav-links">
@@ -24,7 +24,7 @@
             <a href="notes-nea.html">NEA IT</a>
             <a href="notes-ntc.html">NTC IT</a>
             <a href="notes-engineer-officer.html">PSC Engi/Off</a>
-            <a href="police-army.html">Police & Army IT</a>
+            <a href="police-army.html">Police &amp; Army IT</a>
           </div>
         </div>
         <div class="nav-dropdown">
@@ -35,7 +35,7 @@
             <a href="syllabus.html#nea">NEA IT</a>
             <a href="syllabus.html#ntc">NTC IT</a>
             <a href="syllabus.html#psc">PSC Engi/Off</a>
-            <a href="syllabus.html#police">Police & Army IT</a>
+            <a href="syllabus.html#police">Police &amp; Army IT</a>
           </div>
         </div>
         <div class="nav-dropdown">
@@ -62,14 +62,13 @@
             <a href="tools.html#calc">Scientific Calculator</a>
             <a href="tools.html#gpa">GPA / Percentage Calc</a>
             <a href="tools.html#typing">Loksewa Typing Test</a>
-            <a href="tools.html#conv">Unit & Base Converter</a>
+            <a href="tools.html#conv">Unit &amp; Base Converter</a>
             <a href="tools.html#date">Nepali Date Converter</a>
           </div>
         </div>
       </nav>
     </div>
   </header>
-
   <div class="docs-layout">
     <aside class="docs-sidebar">
       <div class="side-title">NEC License Notes</div>
@@ -78,12 +77,13 @@
     </aside>
     <main class="docs-content" id="chList"></main>
   </div>
+
   <div id="qrBox" class="modal hidden">
     <div class="modal-card">
       <button onclick="document.getElementById('qrBox').classList.add('hidden')" class="close-btn">&times;</button>
       <h3 id="qrTitle">Unlock Note</h3>
-      <p id="qrPrice" class="modal-price">NPR 150</p>
-      <p class="modal-hint">Scan via <strong>eSewa / Khalti / Fonepay</strong> (write chapter name in remarks):</p>
+      <p id="qrPrice" class="modal-price">NPR 100</p>
+      <p class="modal-hint">Scan via <strong>eSewa / Khalti / Fonepay</strong>.<br>Write your <strong>Gmail + Chapter Name</strong> in Remarks before paying.</p>
       <img src="qr.png" alt="Payment QR" class="qr-img" />
       <div class="modal-actions">
         <a id="qrWa" href="#" target="_blank" class="btn-primary">📲 Send Screenshot on WhatsApp</a>
@@ -93,19 +93,22 @@
 
   <script>
     const chapters = [
-      { name: "1. Basic Electrical & Electronics", note: "Write chapter summary here...", sample: "DRIVE_LINK_1", price: "NPR 150" },
-      { name: "2. Digital Logic & Microprocessor", note: "Write chapter summary here...", sample: "DRIVE_LINK_2", price: "NPR 150" },
-      { name: "3. Programming & Applications", note: "Write chapter summary here...", sample: "DRIVE_LINK_3", price: "NPR 150" },
-      { name: "4. Computer Organization & Embedded", note: "Write chapter summary here...", sample: "DRIVE_LINK_4", price: "NPR 150" },
-      { name: "5. Computer Networks & Security", note: "Write chapter summary here...", sample: "DRIVE_LINK_5", price: "NPR 150" },
-      { name: "6. Theory of Computation & Graphics", note: "Write chapter summary here...", sample: "DRIVE_LINK_6", price: "NPR 150" },
-      { name: "7. Data Structures & Algorithms", note: "Write chapter summary here...", sample: "DRIVE_LINK_7", price: "NPR 150" },
-      { name: "8. Operating Systems & Database", note: "Write chapter summary here...", sample: "DRIVE_LINK_8", price: "NPR 150" },
-      { name: "9. Software Engineering & OOP", note: "Write chapter summary here...", sample: "DRIVE_LINK_9", price: "NPR 150" },
-      { name: "10. Project Planning & Implementation", note: "Write chapter summary here...", sample: "DRIVE_LINK_10", price: "NPR 150" }
+      { name: "1. Basic Electrical & Electronics", note: "Write chapter summary here...", sample: "DRIVE_LINK_1", price: "NPR 100" },
+      { name: "2. Digital Logic & Microprocessor", note: "Write chapter summary here...", sample: "DRIVE_LINK_2", price: "NPR 100" },
+      { name: "3. Programming & Applications", note: "Write chapter summary here...", sample: "DRIVE_LINK_3", price: "NPR 100" },
+      { name: "4. Computer Organization & Embedded", note: "Write chapter summary here...", sample: "DRIVE_LINK_4", price: "NPR 100" },
+      { name: "5. Computer Networks & Security", note: "Write chapter summary here...", sample: "DRIVE_LINK_5", price: "NPR 100" },
+      { name: "6. Theory of Computation & Graphics", note: "Write chapter summary here...", sample: "DRIVE_LINK_6", price: "NPR 100" },
+      { name: "7. Data Structures & Algorithms", note: "Write chapter summary here...", sample: "DRIVE_LINK_7", price: "NPR 100" },
+      { name: "8. Operating Systems & Database", note: "Write chapter summary here...", sample: "DRIVE_LINK_8", price: "NPR 100" },
+      { name: "9. Software Engineering & OOP", note: "Write chapter summary here...", sample: "DRIVE_LINK_9", price: "NPR 100" },
+      { name: "10. Project Planning & Implementation", note: "Write chapter summary here...", sample: "DRIVE_LINK_10", price: "NPR 100" }
     ];
 
-    document.getElementById("chNav").innerHTML = chapters.map((c, i) => `<a href="#c${i + 1}" class="side-item"><span>${c.name}</span><span>›</span></a>`).join("");
+    document.getElementById("chNav").innerHTML = chapters.map((c, i) => `
+      <a href="#c${i + 1}" class="side-item"><span>${c.name}</span><span>›</span></a>
+    `).join("");
+
     document.getElementById("chList").innerHTML = chapters.map((c, i) => `
       <section id="c${i + 1}" style="padding-bottom:24px;border-bottom:1px solid var(--border);margin-bottom:24px;">
         <span class="eyebrow">CHAPTER ${i + 1}</span>
@@ -121,12 +124,15 @@
       </section>
     `).join("");
 
-        function unlockPdf(t, p) {
+    function unlockPdf(t, p) {
       document.getElementById("qrTitle").innerText = t;
       document.getElementById("qrPrice").innerText = p;
-      const phone = "9779812517976";
-      const msg = encodeURIComponent("Hello Prakash! I have paid " + p + " for " + t + ". My Gmail: ");
-      document.getElementById("qrWa").href = "https://whatsapp.com" + phone + "&text=" + msg;
+
+      const waUrl = new URL("https://whatsapp.com");
+      waUrl.searchParams.set("phone", "9779812517976");
+      waUrl.searchParams.set("text", "Hello Prakash! I have paid " + p + " for " + t + ".\nMy Gmail: \nChapter Name: " + t + "\nHere is my payment screenshot:");
+
+      document.getElementById("qrWa").href = waUrl.href;
       document.getElementById("qrBox").classList.remove("hidden");
     }
   </script>
