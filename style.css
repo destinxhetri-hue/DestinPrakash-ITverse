@@ -133,4 +133,19 @@ body { background: var(--bg); color: var(--text); line-height: 1.6; transition: 
 .qr-fallback { display: none; padding: 16px; border: 1px dashed var(--border); border-radius: 10px; margin: 14px 0; }
 .modal-actions { display: flex; flex-direction: column; gap: 10px; }
 
+/* Two-Column Left Sidebar + Reader Layout (Notes & Syllabi) */
+.docs-layout { display: grid; grid-template-columns: 280px 1fr; gap: 28px; max-width: 1200px; margin: 28px auto; padding: 0 20px; align-items: start; }
+.docs-sidebar { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; position: sticky; top: 86px; }
+.side-title { font-weight: 800; color: var(--primary); font-size: 1rem; padding-bottom: 8px; border-bottom: 2px solid var(--primary); margin-bottom: 10px; }
+.side-sub { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+.side-item { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; padding: 10px 12px; color: var(--text); border-radius: 8px; font-size: 0.92rem; margin-bottom: 4px; text-decoration: none; }
+.side-item:hover { background: var(--alt-bg); color: var(--primary); font-weight: 700; }
+.docs-content { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; min-height: 480px; }
+.pdf-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-top: 22px; background: var(--bg); }
+
 @media (max-width: 780px) {
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-btns { justify-content: center; }
+  .docs-layout { grid-template-columns: 1fr; }
+  .docs-sidebar { position: static; }
+}
