@@ -125,7 +125,7 @@
       document.getElementById("qrTitle").innerText = t;
       document.getElementById("qrPrice").innerText = p;
       const msg = encodeURIComponent(`Hello Prakash! I have paid ${p} for "${t}". Here is my payment screenshot:`);
-      document.getElementById("qrWa").href = `https://wa.me{msg}`;
+    document.getElementById("qrWa").href = "https://wa.me" + msg;
       document.getElementById("qrBox").classList.remove("hidden");
     }
   </script>
